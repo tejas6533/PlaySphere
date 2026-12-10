@@ -1,0 +1,568 @@
+
+.tictac-page {
+  min-height: 100vh;
+  background: #0d0b19;
+  color: #fff;
+}
+
+.tictac-header {
+  height: 75px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #29243c;
+}
+
+.tictac-header button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c4b5fd;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.tictac-header h2 {
+  color: #a78bfa;
+}
+
+.tictac-header > span {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9690aa;
+}
+
+.tictac-container {
+  width: min(100% - 30px, 620px);
+  margin: 45px auto;
+  text-align: center;
+}
+
+.tictac-heading > span {
+  color: #a78bfa;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.tictac-heading h1 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.tictac-heading p {
+  color: #9690aa;
+  font-size: 14px;
+}
+
+.mode-selector {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.mode-selector button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid #302a45;
+  border-radius: 9px;
+  color: #aaa5bd;
+  background: #171426;
+  cursor: pointer;
+}
+
+.mode-selector button.selected {
+  background: #392568;
+  border-color: #8b5cf6;
+  color: #fff;
+}
+
+.tictac-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.tictac-scores > div {
+  background: #171426;
+  border: 1px solid #29243c;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.tictac-scores > div.current-player {
+  border-color: #a78bfa;
+  background: #241a3c;
+}
+
+.tictac-scores span {
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.tictac-scores p {
+  color: #aaa5bd;
+  font-size: 12px;
+}
+
+.tictac-scores h2 {
+  font-size: 27px;
+  margin: 5px 0;
+}
+
+.tictac-scores .draw-score span {
+  color: #aaa5bd;
+}
+
+.turn-message {
+  color: #c4b5fd;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.tictac-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(100%, 390px);
+  margin: 0 auto;
+}
+
+.tictac-cell {
+  aspect-ratio: 1;
+  background: #171426;
+  border: 1px solid #39334c;
+  border-radius: 15px;
+  color: #fff;
+  font-size: 65px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tictac-cell:not(:disabled):hover {
+  background: #28213f;
+  border-color: #8b5cf6;
+}
+
+.tictac-cell.cell-x {
+  color: #a78bfa;
+}
+
+.tictac-cell.cell-o {
+  color: #60a5fa;
+}
+
+.game-result {
+  margin: 25px 0;
+  color: #c4b5fd;
+}
+
+.game-result h2 {
+  font-size: 19px;
+}
+
+.restart-button {
+  margin-top: 25px;
+  padding: 13px 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #8b5cf6;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.restart-button:hover {
+  background: #7443dd;
+}
+
+@media (max-width: 480px) {
+  .tictac-header {
+    padding: 0 15px;
+  }
+
+  .tictac-header h2 {
+    font-size: 17px;
+  }
+
+  .tictac-header > span {
+    font-size: 9px;
+  }
+
+  .tictac-heading h1 {
+    font-size: 30px;
+  }
+
+  .tictac-cell {
+    font-size: 48px;
+  }
+
+  .mode-selector button {
+    padding: 10px;
+    font-size: 12px;
+  }
+}
+
+/* =====================================
+   TICTAC ARENA - UI IMPROVEMENTS
+===================================== */
+
+.tictac-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 45px 20px;
+  background: #0d0a18;
+  color: #ffffff;
+}
+
+.tictac-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.tictac-header {
+  margin-bottom: 30px;
+}
+
+.tictac-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #373047;
+  border-radius: 10px;
+  background: #191426;
+  color: #d8ccff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.tictac-back:hover {
+  background: #29203d;
+  transform: translateX(-3px);
+}
+
+.tictac-title {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.tictac-tag {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.tictac-title h1 {
+  margin: 10px 0;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.tictac-title p {
+  color: #a9a2b8;
+  font-size: 15px;
+}
+
+/* Game mode */
+
+.mode-selector {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border: 1px solid #393148;
+  border-radius: 10px;
+  background: #191426;
+  color: #c4b5fd;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.mode-btn:hover,
+.mode-btn.active {
+  background: #7545d6;
+  border-color: #8b5cf6;
+  color: #ffffff;
+}
+
+/* AI difficulty */
+
+.ai-difficulty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 20px auto;
+  color: #c4b5fd;
+  font-size: 14px;
+}
+
+.ai-difficulty strong {
+  padding: 6px 12px;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: 20px;
+  background: rgba(168, 85, 247, 0.13);
+  color: #d8b4fe;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* Scoreboard */
+
+.tictac-scores {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px auto;
+}
+
+.score-card {
+  min-width: 125px;
+  padding: 18px;
+  text-align: center;
+  border: 1px solid #393148;
+  border-radius: 15px;
+  background: #191426;
+}
+
+.score-card p {
+  margin: 8px 0;
+  color: #aaa2ba;
+  font-size: 13px;
+}
+
+.score-card h2 {
+  margin: 0;
+  font-size: 28px;
+  color: #ffffff;
+}
+
+.score-symbol {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.score-x {
+  color: #a78bfa;
+}
+
+.score-o {
+  color: #60a5fa;
+}
+
+/* Game board */
+
+.tictac-game-card {
+  width: min(100%, 520px);
+  margin: 30px auto;
+  padding: 28px;
+  border: 1px solid #393148;
+  border-radius: 20px;
+  background: #151120;
+  text-align: center;
+}
+
+.game-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #e9ddff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.status-indicator {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 12px #a78bfa;
+}
+
+.tictac-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(100%, 390px);
+  margin: 0 auto;
+}
+
+.tictac-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 1px solid #393148;
+  border-radius: 15px;
+  background: #1c1729;
+  color: #a78bfa;
+  font-size: clamp(40px, 8vw, 65px);
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tictac-cell:not(:disabled):hover {
+  background: #29213b;
+  border-color: #8b5cf6;
+  transform: scale(1.03);
+}
+
+.tictac-cell:disabled {
+  cursor: not-allowed;
+}
+
+.tictac-cell.cell-x {
+  color: #a78bfa;
+}
+
+.tictac-cell.cell-o {
+  color: #60a5fa;
+}
+
+/* Result */
+
+.game-result {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 22px 0;
+  color: #c4b5fd;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Restart button */
+
+.tictac-game-card .restart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tictac-game-card .restart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.3);
+}
+
+/* Instructions */
+
+.tictac-instructions {
+  max-width: 520px;
+  margin: 35px auto 0;
+  padding: 25px;
+  border: 1px solid #393148;
+  border-radius: 16px;
+  background: #151120;
+}
+
+.tictac-instructions h3 {
+  margin: 0 0 18px;
+  color: #ffffff;
+  font-size: 19px;
+}
+
+.instruction-list {
+  display: grid;
+  gap: 12px;
+}
+
+.instruction-list p {
+  margin: 0;
+  color: #aaa2ba;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .tictac-page {
+    padding: 25px 14px;
+  }
+
+  .tictac-scores {
+    gap: 8px;
+  }
+
+  .score-card {
+    min-width: 0;
+    flex: 1;
+    padding: 13px 8px;
+  }
+
+  .tictac-game-card {
+    padding: 18px 12px;
+  }
+
+  .tictac-board {
+    gap: 8px;
+  }
+
+  .mode-selector {
+    gap: 8px;
+  }
+
+  .mode-btn {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .tictac-instructions {
+    padding: 18px;
+  }
+}
+
+.tictac-save-status {
+  margin: 14px 0;
+  text-align: center;
+  font-size: 13px;
+}
+
+.tictac-save-success {
+  color: #22c55e;
+}
+
+.tictac-save-error {
+  color: #ef4444;
+}
