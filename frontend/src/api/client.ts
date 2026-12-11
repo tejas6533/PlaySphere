@@ -9,6 +9,13 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
+  // Public leaderboard: do not send JWT token.
+  if (config.url?.includes("/leaderboard/")) {
+    delete config.headers.Authorization;
+    return config;
+  }
+
+  // Other API requests: attach JWT token.
   const token = localStorage.getItem("access_token");
 
   if (token) {

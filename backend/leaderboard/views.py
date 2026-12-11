@@ -8,9 +8,11 @@ from games.models import GameResult
 
 
 class LeaderboardView(APIView):
+
     permission_classes = [AllowAny]
 
     def get(self, request):
+
         game_name = request.query_params.get("game", "all")
 
         valid_games = [
@@ -18,11 +20,15 @@ class LeaderboardView(APIView):
             "Snake Rush",
             "Memory Match",
             "Quiz Battle",
+            "Speed Racer",
+            "Robot Arena",
         ]
 
         results = GameResult.objects.all()
 
+        # Filter by selected game
         if game_name != "all":
+
             if game_name not in valid_games:
                 return Response(
                     {"error": "Invalid game filter"},
@@ -31,13 +37,23 @@ class LeaderboardView(APIView):
 
             results = results.filter(game_name=game_name)
 
+        # Calculate player rankings
         rankings = (
             results.values("user_id", "user__username")
             .annotate(
                 total_games=Count("id"),
-                total_wins=Count("id", filter=Q(result="WIN")),
-                total_losses=Count("id", filter=Q(result="LOSS")),
-                total_draws=Count("id", filter=Q(result="DRAW")),
+                total_wins=Count(
+                    "id",
+                    filter=Q(result="WIN")
+                ),
+                total_losses=Count(
+                    "id",
+                    filter=Q(result="LOSS")
+                ),
+                total_draws=Count(
+                    "id",
+                    filter=Q(result="DRAW")
+                ),
             )
             .order_by(
                 "-total_wins",
@@ -50,13 +66,15 @@ class LeaderboardView(APIView):
         my_rank = None
 
         for position, player in enumerate(rankings, start=1):
+
             total_games = player["total_games"]
             total_wins = player["total_wins"]
 
-            win_rate = round(
-                (total_wins / total_games) * 100,
-                1
-            ) if total_games > 0 else 0
+            win_rate = (
+                round((total_wins / total_games) * 100, 1)
+                if total_games > 0
+                else 0
+            )
 
             player_data = {
                 "rank": position,

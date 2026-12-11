@@ -74,6 +74,26 @@ const games = [
     color: "game-blue",
     available: true,
   },
+  {
+    id: 5,
+    name: "Speed Racer",
+    category: "Racing",
+    description: "Dodge traffic, race at high speed and beat your record.",
+    icon: "🏎️",
+    players: "Single Player",
+    color: "game-purple",
+    available: true,
+  },
+  {
+    id: 6,
+    name: "Robot Arena",
+    category: "Action",
+    description: "Battle enemy robots, survive waves and set a new high score.",
+    icon: "🤖",
+    players: "Single Player",
+    color: "game-blue",
+    available: true,
+  },
 ];
 
 const initialStats: PlayerStats = {
@@ -103,6 +123,25 @@ function formatDate(date: string): string {
     hour: "2-digit",
     minute: "2-digit",
   });
+}
+
+function getGameIcon(gameName: string): string {
+  switch (gameName) {
+    case "TicTac Arena":
+      return "⭕";
+    case "Snake Rush":
+      return "🐍";
+    case "Memory Match":
+      return "🧠";
+    case "Quiz Battle":
+      return "⚡";
+    case "Speed Racer":
+      return "🏎️";
+    case "Robot Arena":
+      return "🤖";
+    default:
+      return "🎮";
+  }
 }
 
 function Dashboard() {
@@ -203,6 +242,10 @@ function Dashboard() {
       navigate("/games/memory");
     } else if (gameName === "Quiz Battle") {
       navigate("/games/quiz");
+    } else if (gameName === "Speed Racer") {
+      navigate("/games/racing");
+    } else if (gameName === "Robot Arena") {
+      navigate("/games/arena");
     } else {
       alert(`${gameName} will be available soon!`);
     }
@@ -234,10 +277,7 @@ function Dashboard() {
         <p className="sidebar-label">MENU</p>
 
         <nav className="sidebar-nav">
-          <a
-            href="#overview"
-            className="active"
-          >
+          <a href="#overview" className="active">
             <Home size={19} />
             Dashboard
           </a>
@@ -364,7 +404,7 @@ function Dashboard() {
             </div>
 
             <p>Available Games</p>
-            <h2>04</h2>
+            <h2>{games.length.toString().padStart(2, "0")}</h2>
             <span>Games in library</span>
           </div>
 
@@ -444,6 +484,7 @@ function Dashboard() {
                       className={
                         !game.available ? "game-coming-soon" : ""
                       }
+                      type="button"
                     >
                       {game.available ? "Play" : "Coming Soon"}
 
@@ -508,13 +549,7 @@ function Dashboard() {
               {history.map((game) => (
                 <div className="history-item" key={game.id}>
                   <div className="history-game-icon">
-                    {game.game_name === "TicTac Arena"
-                      ? "⭕"
-                      : game.game_name === "Snake Rush"
-                        ? "🐍"
-                        : game.game_name === "Memory Match"
-                          ? "🧠"
-                          : "⚡"}
+                    {getGameIcon(game.game_name)}
                   </div>
 
                   <div className="history-game-details">

@@ -5,7 +5,9 @@ export type GameName =
   | "TicTac Arena"
   | "Snake Rush"
   | "Memory Match"
-  | "Quiz Battle";
+  | "Quiz Battle"
+  | "Speed Racer"
+  | "Robot Arena";
 
 export type GameResultType = "WIN" | "LOSS" | "DRAW";
 
@@ -36,7 +38,11 @@ export interface PlayerStats {
 export const saveGameResult = async (
   data: SaveGameResult
 ): Promise<GameResult> => {
-  const response = await api.post<GameResult>("/games/results/", data);
+  const response = await api.post<GameResult>(
+    "/games/results/",
+    data
+  );
+
   return response.data;
 };
 

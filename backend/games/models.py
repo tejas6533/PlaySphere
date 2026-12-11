@@ -16,6 +16,8 @@ class GameResult(models.Model):
         ("Snake Rush", "Snake Rush"),
         ("Memory Match", "Memory Match"),
         ("Quiz Battle", "Quiz Battle"),
+        ("Speed Racer", "Speed Racer"),
+        ("Robot Arena", "Robot Arena"),
     ]
 
     user = models.ForeignKey(

@@ -33,6 +33,8 @@ const gameOptions: {
   { label: "Snake Rush", value: "Snake Rush" },
   { label: "Memory Match", value: "Memory Match" },
   { label: "Quiz Battle", value: "Quiz Battle" },
+  { label: "Speed Racer", value: "Speed Racer" },
+  { label: "Robot Arena", value: "Robot Arena" },
 ];
 
 const emptyLeaderboard: LeaderboardResponse = {
@@ -139,6 +141,7 @@ function Leaderboard() {
           <button
             className="leaderboard-back"
             onClick={() => navigate("/dashboard")}
+            type="button"
           >
             <ArrowLeft size={19} />
             Dashboard
@@ -257,6 +260,7 @@ function Leaderboard() {
                 onClick={() =>
                   handleGameChange(option.value)
                 }
+                type="button"
               >
                 {option.label}
               </button>
@@ -281,7 +285,7 @@ function Leaderboard() {
             <Trophy size={28} />
             <p>{error}</p>
 
-            <button onClick={handleRefresh}>
+            <button onClick={handleRefresh} type="button">
               Try Again
             </button>
           </div>
@@ -350,6 +354,7 @@ function Leaderboard() {
                   className="leaderboard-refresh"
                   onClick={handleRefresh}
                   disabled={loading}
+                  type="button"
                 >
                   <RefreshCw size={16} />
                   Refresh

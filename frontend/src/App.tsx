@@ -18,6 +18,8 @@ import TicTacArena from "./games/tictac/TicTacArena";
 import SnakeRush from "./games/snake/SnakeRush";
 import MemoryMatch from "./games/memory/MemoryMatch";
 import QuizBattle from "./games/quiz/QuizBattle";
+import SpeedRacer from "./games/racing/SpeedRacer";
+import RobotArena from "./games/arena/RobotArena";
 
 import "./App.css";
 
@@ -183,6 +185,26 @@ function App() {
           element={
             <ProtectedRoute>
               <QuizBattle />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Speed Racer */}
+        <Route
+          path="/games/racing"
+          element={
+            <ProtectedRoute>
+              <SpeedRacer />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Robot Arena */}
+        <Route
+          path="/games/arena"
+          element={
+            <ProtectedRoute>
+              <RobotArena />
             </ProtectedRoute>
           }
         />

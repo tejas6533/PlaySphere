@@ -1,0 +1,387 @@
+
+.racing-page {
+  min-height: 100vh;
+  padding: 30px;
+  background:
+    radial-gradient(circle at top left, #1e1b4b 0%, transparent 35%),
+    #080b18;
+  color: #f8fafc;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.racing-header {
+  max-width: 1150px;
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.racing-back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background: #151b2e;
+  color: #cbd5e1;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.racing-back:hover {
+  background: #252d45;
+  color: white;
+  border-color: #818cf8;
+}
+
+.racing-title {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.racing-title > span {
+  font-size: 36px;
+}
+
+.racing-title h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.racing-title p {
+  margin: 5px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.racing-best {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  border-radius: 12px;
+  background: rgba(250, 204, 21, 0.08);
+  color: #facc15;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.racing-layout {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 25px;
+}
+
+.racing-game-card {
+  padding: 20px;
+  border: 1px solid #29334b;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #151b2e, #101526);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.racing-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.racing-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.racing-stats span {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.racing-stats strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f8fafc;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.racing-canvas-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid #475569;
+  border-radius: 13px;
+  background: #14532d;
+}
+
+.racing-canvas {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 3 / 5;
+  object-fit: contain;
+}
+
+.racing-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  background: rgba(5, 9, 22, 0.84);
+  backdrop-filter: blur(5px);
+}
+
+.racing-overlay-icon {
+  margin-bottom: 12px;
+  font-size: 55px;
+  animation: racing-float 2s ease-in-out infinite;
+}
+
+.racing-overlay h2 {
+  margin: 0 0 10px;
+  color: #f8fafc;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.racing-overlay p {
+  margin: 5px 0;
+  color: #a5b4fc;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.racing-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 13px 24px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.racing-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
+}
+
+.racing-overlay small {
+  margin-top: 15px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.racing-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.racing-controls button {
+  min-width: 65px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #475569;
+  border-radius: 11px;
+  background: #202941;
+  color: #f8fafc;
+  cursor: pointer;
+  touch-action: none;
+  transition: 0.2s ease;
+}
+
+.racing-controls button:hover:not(:disabled) {
+  border-color: #818cf8;
+  background: #303c5c;
+}
+
+.racing-controls button:active:not(:disabled) {
+  transform: scale(0.95);
+  background: #4338ca;
+}
+
+.racing-controls .racing-pause {
+  flex: 1;
+  font-weight: 700;
+}
+
+.racing-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.racing-info {
+  padding: 23px;
+  border: 1px solid #29334b;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #151b2e, #101526);
+}
+
+.racing-info h2 {
+  margin: 0 0 13px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.racing-info > p {
+  margin: 0 0 23px;
+  color: #94a3b8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.racing-instruction {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 13px;
+}
+
+.racing-instruction strong {
+  min-width: 72px;
+  padding: 9px 8px;
+  border: 1px solid #3b4660;
+  border-radius: 8px;
+  background: #202941;
+  color: #a5b4fc;
+  text-align: center;
+  font-size: 12px;
+}
+
+.racing-instruction span {
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.racing-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 15px;
+  border: 1px solid rgba(250, 204, 21, 0.2);
+  border-radius: 12px;
+  background: rgba(250, 204, 21, 0.06);
+  color: #facc15;
+}
+
+.racing-tip strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.racing-tip p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@keyframes racing-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 850px) {
+  .racing-layout {
+    max-width: 500px;
+    grid-template-columns: 1fr;
+  }
+
+  .racing-info {
+    order: 2;
+  }
+}
+
+@media (max-width: 550px) {
+  .racing-page {
+    padding: 16px 12px;
+  }
+
+  .racing-header {
+    gap: 13px;
+    margin-bottom: 20px;
+  }
+
+  .racing-title {
+    order: -1;
+    width: 100%;
+  }
+
+  .racing-title h1 {
+    font-size: 23px;
+  }
+
+  .racing-title > span {
+    font-size: 30px;
+  }
+
+  .racing-best {
+    margin-left: auto;
+  }
+
+  .racing-game-card {
+    padding: 12px;
+    border-radius: 15px;
+  }
+
+  .racing-stats strong {
+    font-size: 21px;
+  }
+
+  .racing-controls button {
+    min-width: 55px;
+    min-height: 45px;
+  }
+
+  .racing-overlay h2 {
+    font-size: 22px;
+  }
+
+  .racing-overlay p {
+    font-size: 12px;
+  }
+}
