@@ -38,21 +38,25 @@ interface Enemy {
 }
 
 type GameStatus = "ready" | "playing" | "paused" | "over";
+type GameResult = "WIN" | "LOSS";
 
 const WIDTH = 800;
 const HEIGHT = 520;
 const ROBOT_SIZE = 28;
 
+const MISSION_KILL_INTERVAL = 20;
+const MISSION_HEALTH_REWARD = 30;
+const STARTING_HEALTH = 200;
+
 function RobotArena() {
   const navigate = useNavigate();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const frameRef = useRef<number | null>(null);
 
   const playerRef = useRef<Robot>({
     x: WIDTH / 2,
     y: HEIGHT / 2,
-    health: 100,
-    maxHealth: 100,
+    health: STARTING_HEALTH,
+    maxHealth: STARTING_HEALTH,
     speed: 220,
   });
 
@@ -66,19 +70,27 @@ function RobotArena() {
   const resultSavedRef = useRef(false);
 
   const scoreRef = useRef(0);
+  const killsRef = useRef(0);
   const waveRef = useRef(1);
+  const missionTargetRef = useRef(MISSION_KILL_INTERVAL);
 
   const [status, setStatus] = useState<GameStatus>("ready");
   const [score, setScore] = useState(0);
-  const [health, setHealth] = useState(100);
+  const [kills, setKills] = useState(0);
+  const [health, setHealth] = useState(STARTING_HEALTH);
   const [wave, setWave] = useState(1);
   const [enemiesLeft, setEnemiesLeft] = useState(0);
+
+  const [missionTarget, setMissionTarget] = useState(20);
+  const [missionCompleted, setMissionCompleted] = useState(false);
+  const [missionsCompleted, setMissionsCompleted] = useState(0);
 
   const [bestScore, setBestScore] = useState(() => {
     const saved = localStorage.getItem("robot_arena_best");
     return saved ? Number(saved) : 0;
   });
 
+  // Create enemies for each wave
   const createEnemies = useCallback((currentWave: number) => {
     const count = Math.min(3 + currentWave, 12);
     const newEnemies: Enemy[] = [];
@@ -118,40 +130,47 @@ function RobotArena() {
     setEnemiesLeft(count);
   }, []);
 
-  const saveResult = useCallback(() => {
-    if (resultSavedRef.current) {
-      return;
-    }
+  // Save game result
+  const saveResult = useCallback(
+    (result: GameResult) => {
+      if (resultSavedRef.current) {
+        return;
+      }
 
-    resultSavedRef.current = true;
+      resultSavedRef.current = true;
 
-    const finalScore = scoreRef.current;
+      const finalScore = scoreRef.current;
 
-    if (finalScore > bestScore) {
-      localStorage.setItem("robot_arena_best", String(finalScore));
-      setBestScore(finalScore);
-    }
+      if (finalScore > bestScore) {
+        localStorage.setItem("robot_arena_best", String(finalScore));
+        setBestScore(finalScore);
+      }
 
-    void saveGameResult({
-      game_name: "Robot Arena",
-      score: finalScore,
-      result: "LOSS",
-      duration_seconds: Math.floor(elapsedRef.current),
-    });
-  }, [bestScore]);
+      void saveGameResult({
+        game_name: "Robot Arena",
+        score: finalScore,
+        result,
+        duration_seconds: Math.floor(elapsedRef.current),
+      });
+    },
+    [bestScore]
+  );
 
+  // Finish game only when health reaches zero
   const finishGame = useCallback(() => {
     setStatus("over");
+    keysRef.current.clear();
     setHealth(0);
-    saveResult();
+    saveResult("LOSS");
   }, [saveResult]);
 
+  // Start or restart game
   const startGame = useCallback(() => {
     playerRef.current = {
       x: WIDTH / 2,
       y: HEIGHT / 2,
-      health: 100,
-      maxHealth: 100,
+      health: STARTING_HEALTH,
+      maxHealth: STARTING_HEALTH,
       speed: 220,
     };
 
@@ -163,18 +182,27 @@ function RobotArena() {
     lastShotRef.current = 0;
     elapsedRef.current = 0;
     scoreRef.current = 0;
+    killsRef.current = 0;
     waveRef.current = 1;
+    missionTargetRef.current = MISSION_KILL_INTERVAL;
     resultSavedRef.current = false;
 
     setScore(0);
-    setHealth(100);
+    setKills(0);
+    setHealth(STARTING_HEALTH);
     setWave(1);
     setEnemiesLeft(0);
+
+    setMissionTarget(MISSION_KILL_INTERVAL);
+    setMissionCompleted(false);
+    setMissionsCompleted(0);
+
     setStatus("playing");
 
     createEnemies(1);
   }, [createEnemies]);
 
+  // Shoot at the nearest enemy
   const shoot = useCallback(() => {
     const player = playerRef.current;
     const enemies = enemiesRef.current;
@@ -214,13 +242,14 @@ function RobotArena() {
     ];
   }, []);
 
+  // Update one game frame
   const updateGame = useCallback(
-    (time: number) => {
+    (time: number): boolean => {
       const canvas = canvasRef.current;
       const context = canvas?.getContext("2d");
 
       if (!canvas || !context) {
-        return;
+        return false;
       }
 
       if (lastTimeRef.current === 0) {
@@ -238,6 +267,7 @@ function RobotArena() {
       const player = playerRef.current;
       const keys = keysRef.current;
 
+      // Player movement
       let moveX = 0;
       let moveY = 0;
 
@@ -269,15 +299,12 @@ function RobotArena() {
       const updatedPlayer = playerRef.current;
 
       // Player shooting
-      if (
-        keys.has(" ") &&
-        time - lastShotRef.current > 350
-      ) {
+      if (keys.has(" ") && time - lastShotRef.current > 350) {
         shoot();
         lastShotRef.current = time;
       }
 
-      // Move enemies without mutating existing enemy objects
+      // Move enemies
       const movedEnemies = enemiesRef.current.map((enemy) => {
         const dx = updatedPlayer.x - enemy.x;
         const dy = updatedPlayer.y - enemy.y;
@@ -290,7 +317,7 @@ function RobotArena() {
         };
       });
 
-      // Enemy contact damage
+      // Enemy contact damage: 10 health per second
       let playerHealth = updatedPlayer.health;
 
       for (const enemy of movedEnemies) {
@@ -302,7 +329,7 @@ function RobotArena() {
         if (distance < ROBOT_SIZE * 1.6) {
           playerHealth = Math.max(
             0,
-            playerHealth - 25 * delta
+            playerHealth - 10 * delta
           );
         }
       }
@@ -386,7 +413,8 @@ function RobotArena() {
           );
 
           if (distance < 23) {
-            playerHealth = Math.max(0, playerHealth - 10);
+            // Enemy bullet damage reduced to 5
+            playerHealth = Math.max(0, playerHealth - 5);
             bulletHit = true;
           }
         }
@@ -396,7 +424,7 @@ function RobotArena() {
         }
       }
 
-      // Remove destroyed enemies and award points
+      // Calculate destroyed enemies
       const remainingEnemies = damagedEnemies.filter(
         (enemy) => enemy.health > 0
       );
@@ -405,14 +433,36 @@ function RobotArena() {
         damagedEnemies.length - remainingEnemies.length;
 
       if (destroyedCount > 0) {
+        const previousKills = killsRef.current;
+
         scoreRef.current += destroyedCount * 100;
+        killsRef.current += destroyedCount;
+
         setScore(scoreRef.current);
+        setKills(killsRef.current);
+
+        // Complete every mission crossed, including multiple thresholds
+        while (killsRef.current >= missionTargetRef.current) {
+          missionTargetRef.current += MISSION_KILL_INTERVAL;
+
+          playerHealth = Math.min(
+            playerRef.current.maxHealth,
+            playerHealth + MISSION_HEALTH_REWARD
+          );
+
+          setMissionTarget(missionTargetRef.current);
+          setMissionsCompleted((current) => current + 1);
+          setMissionCompleted(true);
+        }
+
+        // Keep the previous kill count available for mission tracking
+        void previousKills;
       }
 
       enemiesRef.current = remainingEnemies;
       bulletsRef.current = survivingBullets;
 
-      // Update health
+      // Update player health after mission rewards
       playerRef.current = {
         ...playerRef.current,
         health: playerHealth,
@@ -503,10 +553,10 @@ function RobotArena() {
         context.fill();
       }
 
-      // Game over
+      // Game ends only when health reaches zero
       if (playerHealth <= 0) {
         finishGame();
-        return;
+        return false;
       }
 
       // Next wave
@@ -516,34 +566,33 @@ function RobotArena() {
         createEnemies(waveRef.current);
       }
 
-      frameRef.current = requestAnimationFrame((nextTime) => {
-        updateRef.current(nextTime);
-      });
+      return true;
     },
     [createEnemies, finishGame, shoot]
   );
 
-  const updateRef = useRef(updateGame);
-
-  useEffect(() => {
-    updateRef.current = updateGame;
-  }, [updateGame]);
-
   // Animation loop
   useEffect(() => {
-    if (status === "playing") {
-      frameRef.current = requestAnimationFrame((time) => {
-        updateRef.current(time);
-      });
+    if (status !== "playing") {
+      return;
     }
 
-    return () => {
-      if (frameRef.current !== null) {
-        cancelAnimationFrame(frameRef.current);
-        frameRef.current = null;
+    let animationId: number;
+
+    const animate = (time: number) => {
+      const shouldContinue = updateGame(time);
+
+      if (shouldContinue) {
+        animationId = requestAnimationFrame(animate);
       }
     };
-  }, [status]);
+
+    animationId = requestAnimationFrame(animate);
+
+    return () => {
+      cancelAnimationFrame(animationId);
+    };
+  }, [status, updateGame]);
 
   // Keyboard controls
   useEffect(() => {
@@ -580,14 +629,27 @@ function RobotArena() {
     };
   }, []);
 
-  // Cleanup
+  // Clear keys when the game is paused or finished
   useEffect(() => {
+    if (status !== "playing") {
+      keysRef.current.clear();
+    }
+  }, [status]);
+
+  // Reset mission notification after a short display
+  useEffect(() => {
+    if (!missionCompleted) {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setMissionCompleted(false);
+    }, 2500);
+
     return () => {
-      if (frameRef.current !== null) {
-        cancelAnimationFrame(frameRef.current);
-      }
+      window.clearTimeout(timeoutId);
     };
-  }, []);
+  }, [missionCompleted]);
 
   return (
     <div className="robot-arena-page">
@@ -604,7 +666,7 @@ function RobotArena() {
           <span>🤖</span>
           <div>
             <h1>Robot Arena</h1>
-            <p>Battle • Survive • Upgrade</p>
+            <p>Battle • Survive • Complete Missions</p>
           </div>
         </div>
 
@@ -623,6 +685,21 @@ function RobotArena() {
             </div>
 
             <div>
+              <span>KILLS</span>
+              <strong>{kills}</strong>
+            </div>
+
+            <div>
+              <span>NEXT MISSION</span>
+              <strong>{missionTarget}</strong>
+            </div>
+
+            <div>
+              <span>MISSIONS</span>
+              <strong>{missionsCompleted}</strong>
+            </div>
+
+            <div>
               <span>WAVE</span>
               <strong>{wave}</strong>
             </div>
@@ -636,7 +713,7 @@ function RobotArena() {
               <span>HEALTH</span>
               <strong className="robot-health-text">
                 <Heart size={16} />
-                {health}%
+                {health}/{STARTING_HEALTH}
               </strong>
             </div>
           </div>
@@ -644,9 +721,19 @@ function RobotArena() {
           <div className="robot-health-track">
             <div
               className="robot-health-fill"
-              style={{ width: `${health}%` }}
+              style={{
+                width: `${(health / STARTING_HEALTH) * 100}%`,
+              }}
             />
           </div>
+
+          {missionCompleted && status === "playing" && (
+            <div className="robot-mission-notice">
+              🎉 MISSION COMPLETED! +{MISSION_HEALTH_REWARD} HEALTH
+              <br />
+              Next target: {missionTarget} kills. Keep fighting!
+            </div>
+          )}
 
           <div className="robot-canvas-wrapper">
             <canvas
@@ -663,7 +750,7 @@ function RobotArena() {
                     <div className="robot-overlay-icon">🤖</div>
                     <h2>Enter Robot Arena</h2>
                     <p>
-                      Defeat enemy robots and survive every wave.
+                      Complete endless missions and survive!
                     </p>
 
                     <button
@@ -694,8 +781,13 @@ function RobotArena() {
                 {status === "over" && (
                   <>
                     <div className="robot-overlay-icon">💥</div>
+
                     <h2>Battle Over</h2>
+
+                    <p>Your robot was destroyed!</p>
                     <p>Your score: {score}</p>
+                    <p>Total kills: {kills}</p>
+                    <p>Missions completed: {missionsCompleted}</p>
                     <p>Best score: {bestScore}</p>
 
                     <button
@@ -739,7 +831,7 @@ function RobotArena() {
           <h2>⚔️ Mission Brief</h2>
 
           <p>
-            Destroy enemy robots and survive as many waves as possible.
+            Destroy robots, complete missions, and survive as long as possible.
           </p>
 
           <div className="robot-info-card">
@@ -750,12 +842,27 @@ function RobotArena() {
               <li>Hold SPACE to fire at enemies.</li>
               <li>Avoid enemy contact and projectiles.</li>
               <li>Clear all enemies to unlock the next wave.</li>
+              <li>Complete a new mission every 20 kills.</li>
+              <li>Get 30 health back after each mission.</li>
             </ul>
           </div>
 
           <div className="robot-info-card">
-            <h3>🏆 Scoring</h3>
+            <h3>🏆 Mission Progress</h3>
+            <p>Mission 1: 20 kills</p>
+            <p>Mission 2: 40 kills</p>
+            <p>Mission 3: 60 kills</p>
+            <p>Mission 4: 80 kills</p>
+            <p>Mission 5: 100 kills</p>
+            <p>More missions continue automatically!</p>
+          </div>
+
+          <div className="robot-info-card">
+            <h3>⭐ Scoring Rules</h3>
             <p>Each destroyed enemy gives you 100 points.</p>
+            <p>Every 20 kills completes a mission.</p>
+            <p>Each mission rewards 30 health, up to 200 HP.</p>
+            <p>Your game ends only when health reaches zero.</p>
           </div>
 
           <div className="robot-info-card">
