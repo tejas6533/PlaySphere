@@ -20,6 +20,7 @@ import MemoryMatch from "./games/memory/MemoryMatch";
 import QuizBattle from "./games/quiz/QuizBattle";
 import SpeedRacer from "./games/racing/SpeedRacer";
 import RobotArena from "./games/arena/RobotArena";
+import GalaxyDefender from "./games/galaxy/GalaxyDefender";
 
 import "./App.css";
 
@@ -205,6 +206,16 @@ function App() {
           element={
             <ProtectedRoute>
               <RobotArena />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Galaxy Defender */}
+        <Route
+          path="/games/galaxy-defender"
+          element={
+            <ProtectedRoute>
+              <GalaxyDefender />
             </ProtectedRoute>
           }
         />

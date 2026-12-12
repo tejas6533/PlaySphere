@@ -9,7 +9,8 @@ export type LeaderboardGame =
   | "Memory Match"
   | "Quiz Battle"
   | "Speed Racer"
-  | "Robot Arena";
+  | "Robot Arena"
+  | "Galaxy Defender";
 
 // Individual player information
 export interface LeaderboardPlayer {

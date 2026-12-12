@@ -7,7 +7,8 @@ export type GameName =
   | "Memory Match"
   | "Quiz Battle"
   | "Speed Racer"
-  | "Robot Arena";
+  | "Robot Arena"
+  | "Galaxy Defender";
 
 export type GameResultType = "WIN" | "LOSS" | "DRAW";
 

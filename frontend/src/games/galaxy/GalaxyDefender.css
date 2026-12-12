@@ -1,0 +1,403 @@
+
+.galaxy-page {
+  min-height: 100vh;
+  padding: 24px;
+  color: #f8fafc;
+  background: #080b18;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.galaxy-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1450px;
+  margin: 0 auto 28px;
+}
+
+.galaxy-back,
+.galaxy-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 16px;
+  border: 1px solid #29344e;
+  border-radius: 10px;
+  color: #dbeafe;
+  background: #111a30;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.galaxy-back:hover,
+.galaxy-actions button:hover {
+  background: #1b2b4b;
+}
+
+.galaxy-title {
+  flex: 1;
+  text-align: center;
+}
+
+.galaxy-title h1 {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.galaxy-title p {
+  margin: 6px 0 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.galaxy-best {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid #35405c;
+  border-radius: 12px;
+  background: #111a30;
+  color: #facc15;
+}
+
+.galaxy-best span,
+.galaxy-best strong {
+  display: block;
+}
+
+.galaxy-best span {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.galaxy-best strong {
+  margin-top: 3px;
+  color: #f8fafc;
+  font-size: 17px;
+}
+
+.galaxy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 22px;
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.galaxy-game-section {
+  min-width: 0;
+}
+
+.galaxy-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.galaxy-stats > div {
+  padding: 15px;
+  border: 1px solid #25314a;
+  border-radius: 12px;
+  background: #10172a;
+}
+
+.galaxy-stats span,
+.galaxy-stats strong {
+  display: block;
+}
+
+.galaxy-stats span {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.galaxy-stats strong {
+  margin-top: 7px;
+  font-size: 23px;
+}
+
+.galaxy-health {
+  margin-bottom: 16px;
+  padding: 15px;
+  border: 1px solid #25314a;
+  border-radius: 12px;
+  background: #10172a;
+}
+
+.galaxy-health > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.galaxy-health span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.galaxy-health strong {
+  color: #22c55e;
+  font-size: 14px;
+}
+
+.galaxy-health-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #283247;
+}
+
+.galaxy-health-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  transition: width 0.15s;
+}
+
+.galaxy-canvas-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #33415f;
+  border-radius: 16px;
+  background: #050816;
+  box-shadow: 0 20px 65px #0008;
+}
+
+.galaxy-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 900 / 560;
+}
+
+.galaxy-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  background: #050816dd;
+  backdrop-filter: blur(5px);
+}
+
+.galaxy-overlay h2 {
+  margin: 0 0 10px;
+  font-size: clamp(25px, 4vw, 38px);
+}
+
+.galaxy-overlay p {
+  margin: 0 0 24px;
+  color: #aab8d0;
+  font-size: 14px;
+}
+
+.galaxy-overlay button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 10px;
+  color: #06111f;
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.galaxy-overlay button:hover {
+  filter: brightness(1.12);
+}
+
+.galaxy-final-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(110px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.galaxy-final-stats > div {
+  padding: 12px;
+  border: 1px solid #35415c;
+  border-radius: 10px;
+  background: #10172a;
+}
+
+.galaxy-final-stats span,
+.galaxy-final-stats strong {
+  display: block;
+}
+
+.galaxy-final-stats span {
+  margin-bottom: 5px;
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.galaxy-final-stats strong {
+  font-size: 20px;
+}
+
+.galaxy-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.galaxy-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.galaxy-card {
+  padding: 18px;
+  border: 1px solid #25314a;
+  border-radius: 13px;
+  background: #10172a;
+}
+
+.galaxy-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 13px;
+  color: #e2e8f0;
+  font-size: 15px;
+}
+
+.galaxy-card > p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.galaxy-control {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #25314a;
+  font-size: 11px;
+}
+
+.galaxy-control:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.galaxy-control span {
+  color: #94a3b8;
+}
+
+.galaxy-control strong {
+  color: #cbd5e1;
+  text-align: right;
+}
+
+.galaxy-power {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #25314a;
+}
+
+.galaxy-power:last-child {
+  border-bottom: 0;
+}
+
+.galaxy-power > span {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #07111e;
+  font-weight: 800;
+}
+
+.health-dot {
+  background: #22c55e;
+}
+
+.shield-dot {
+  background: #38bdf8;
+}
+
+.rapid-dot {
+  background: #facc15;
+}
+
+.galaxy-power strong {
+  color: #e2e8f0;
+  font-size: 12px;
+}
+
+.galaxy-power p {
+  margin: 3px 0 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+@media (max-width: 1000px) {
+  .galaxy-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .galaxy-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .galaxy-page {
+    padding: 13px;
+  }
+
+  .galaxy-header {
+    flex-wrap: wrap;
+  }
+
+  .galaxy-title {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .galaxy-title h1 {
+    font-size: 23px;
+  }
+
+  .galaxy-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .galaxy-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .galaxy-final-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

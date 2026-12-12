@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import {
   ArrowLeft,
   Trophy,
@@ -35,6 +36,7 @@ const gameOptions: {
   { label: "Quiz Battle", value: "Quiz Battle" },
   { label: "Speed Racer", value: "Speed Racer" },
   { label: "Robot Arena", value: "Robot Arena" },
+  { label: "Galaxy Defender", value: "Galaxy Defender" },
 ];
 
 const emptyLeaderboard: LeaderboardResponse = {

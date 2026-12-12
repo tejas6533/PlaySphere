@@ -94,6 +94,16 @@ const games = [
     color: "game-blue",
     available: true,
   },
+  {
+    id: 7,
+    name: "Galaxy Defender",
+    category: "Space Shooter",
+    description: "Defend the galaxy, destroy enemy spaceships and survive waves.",
+    icon: "🚀",
+    players: "Single Player",
+    color: "game-purple",
+    available: true,
+  },
 ];
 
 const initialStats: PlayerStats = {
@@ -139,6 +149,8 @@ function getGameIcon(gameName: string): string {
       return "🏎️";
     case "Robot Arena":
       return "🤖";
+    case "Galaxy Defender":
+      return "🚀";
     default:
       return "🎮";
   }
@@ -246,6 +258,8 @@ function Dashboard() {
       navigate("/games/racing");
     } else if (gameName === "Robot Arena") {
       navigate("/games/arena");
+    } else if (gameName === "Galaxy Defender") {
+      navigate("/games/galaxy-defender");
     } else {
       alert(`${gameName} will be available soon!`);
     }

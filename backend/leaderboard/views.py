@@ -22,6 +22,7 @@ class LeaderboardView(APIView):
             "Quiz Battle",
             "Speed Racer",
             "Robot Arena",
+            "Galaxy Defender",
         ]
 
         results = GameResult.objects.all()
