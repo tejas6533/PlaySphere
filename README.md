@@ -194,7 +194,7 @@ Add your application screenshots here.
 GitHub: [@tejas6533](https://github.com/tejas6533)
 
 Project Repository: [PlaySphere](https://github.com/tejas6533/PlaySphere)
-
+Testing my second merged pull request.
 ---
 
 ⭐ If you like this project, consider giving it a star!
